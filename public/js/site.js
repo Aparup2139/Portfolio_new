@@ -1,4 +1,4 @@
-/* site.js: page transitions, the before/after line, dataset switch, sortable table, copy button */
+/* site.js: menu, light and dark, page fades, the before/after line, dataset switch, sortable table, copy button */
 (() => {
   'use strict';
   const root = document.documentElement;
@@ -6,30 +6,24 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---- page to page
-     Paper pages name their figures in CSS. On the home page only the figure that is
-     on screen gets the same names, so it is the one that glides to its new place. */
-  const slug = url => (new URL(url).pathname.match(/(bmd-cd|aas-u-net)(?:\.html)?$/) || [])[1];
-  const names = figure => {
-    const parts = figure ? $$('[data-part]', figure) : [];
-    parts.forEach(p => { p.style.viewTransitionName = 'fig-' + p.dataset.part; });
-    return () => parts.forEach(p => { p.style.viewTransitionName = ''; });
-  };
-  const onScreen = s => $$(`[data-figure="${s}"]`).find(f => {
-    const b = f.getBoundingClientRect();
-    return b.bottom > 80 && b.top < innerHeight - 80;
+  /* ---- light and dark: follows the device until the visitor picks one */
+  const device = matchMedia('(prefers-color-scheme: dark)');
+  const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+  const themeButton = $('.theme');
+  const paintTheme = t => { root.dataset.theme = t; if (themeButton) themeButton.setAttribute('aria-label', t === 'dark' ? 'Use light mode' : 'Use dark mode'); };
+  paintTheme(root.dataset.theme || 'light');
+  if (themeButton) themeButton.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', t); } catch { /* the choice lasts for this page only */ }
+    paintTheme(t);
   });
-  if ($('[data-figure]')) {
-    addEventListener('pageswap', e => {
-      const s = e.viewTransition && e.activation && slug(e.activation.entry.url);
-      if (s) e.viewTransition.finished.finally(names(onScreen(s)));
-    });
-    addEventListener('pagereveal', e => {
-      const from = e.viewTransition && window.navigation && navigation.activation && navigation.activation.from;
-      const s = from && from.url && slug(from.url);
-      if (s) e.viewTransition.finished.finally(names(onScreen(s)));
-    });
-  }
+  device.addEventListener('change', e => { if (!stored()) paintTheme(e.matches ? 'dark' : 'light'); });
+
+  /* ---- menu on small screens */
+  const burger = $('.burger'), menu = $('.menu');
+  if (burger) burger.addEventListener('click', () => burger.setAttribute('aria-expanded', String(menu.classList.toggle('open'))));
+
+  /* ---- page to page: a fade for browsers without built-in page transitions */
   if (!('CSSViewTransitionRule' in window) && !calm.matches) {
     root.classList.add('no-vt');
     document.addEventListener('click', e => {
@@ -146,21 +140,6 @@
     }
     paint();
   });
-
-  /* ---- mark the part being read */
-  const parts = $$('.parts a[href^="#"]');
-  if (parts.length) {
-    const spots = parts.map(a => document.getElementById(a.hash.slice(1)));
-    const mark = () => {
-      let on = 0;
-      spots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .38) on = i; });
-      if (innerHeight + scrollY > root.scrollHeight - 4) on = parts.length - 1;
-      parts.forEach((a, i) => i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    };
-    addEventListener('scroll', mark, { passive: true });
-    addEventListener('resize', mark);
-    mark();
-  }
 
   /* ---- copy the citation */
   $$('[data-copy]').forEach(b => {

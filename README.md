@@ -20,14 +20,23 @@ To set it up by hand instead, choose New, then Static Site, leave the build comm
 
 | What | Where |
 | --- | --- |
-| Home page text, papers, experience | `public/index.html` |
+| Name, position, About, interests, selected papers | `public/index.html` |
+| Full paper list | `public/publications.html` |
+| Projects | `public/projects.html` |
+| Education and internships | `public/experience.html` |
+| Contact details | `public/contact.html` |
 | BMD-CD page | `public/bmd-cd.html` |
 | AAS-U-Net page | `public/aas-u-net.html` |
 | Colours, fonts, spacing | `public/css/site.css` |
 | Slider, sortable table, page transitions | `public/js/site.js` |
 | CV | replace `public/aparup-ghosh-cv.pdf`, keeping the file name |
 
-Colours are set once, at the top of `site.css`.
+Colours for the light and dark modes are set once each, at the top of `site.css`.
+
+### Put your photo on the home page
+
+1. Save a square photo as `public/img/photo.jpg`, at least 500 pixels wide.
+2. In `public/index.html`, find the comment that starts the photo card and follow it: the round before-and-after image is replaced by one `<img class="photo">` line.
 
 In the big results table on the BMD-CD page, each row also keeps its numbers in `data-v`, in the order LEVIR-CD, WHU-CD, DSIFN-CD, CDD. Change both places if you correct a score.
 
@@ -38,6 +47,8 @@ In the big results table on the BMD-CD page, each row also keeps its numbers in 
 - Method diagrams: Figure 1 of the BMD-CD paper and Figure 4 of the AAS-U-Net paper.
 - Dataset samples: Figures 1 and 2 of the AAS-U-Net paper.
 
-## Fonts
+## Credits
 
-Castoro and Anek Latin, both under the SIL Open Font License 1.1, which allows hosting them with the site.
+- Layout after the [al-folio](https://github.com/alshedivat/al-folio) theme (MIT licence), as used on [dipanjyoti.github.io](https://dipanjyoti.github.io/).
+- Roboto, under the SIL Open Font License 1.1.
+- Icons from Font Awesome Free (CC BY 4.0) and Simple Icons (CC0).

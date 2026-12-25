@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aparup Ghosh, computer vision for remote sensing</title>
+<title>Aparup Ghosh</title>
 <meta name="description" content="Aparup Ghosh is a final-year B.Tech student at IIEST Shibpur who works on change detection and disaster mapping in satellite and aerial images. Papers at WACV 2027, IEEE SPACE 2026 and a CVPR 2026 workshop.">
 <meta name="author" content="Aparup Ghosh">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aparup Ghosh, computer vision for remote sensing">
+<meta property="og:title" content="Aparup Ghosh">
 <meta property="og:description" content="Aparup Ghosh is a final-year B.Tech student at IIEST Shibpur who works on change detection and disaster mapping in satellite and aerial images. Papers at WACV 2027, IEEE SPACE 2026 and a CVPR 2026 workshop.">
 <meta property="og:image" content="/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,12 +17,9 @@
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preload" href="fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/whu-before.webp" as="image">
-<link rel="preload" href="img/whu-after.webp" as="image">
+<link rel="preload" href="fonts/roboto-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(r=>{let t;try{t=localStorage.getItem('theme')}catch{}r.classList.add('js');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})(document.documentElement)</script>
 <script src="js/site.js" defer blocking="render"></script>
 <script type="application/ld+json">
 {
@@ -48,195 +45,114 @@
 }
 </script>
 </head>
-<body class="home">
-<a class="skip" href="#papers">Skip to the papers</a>
-<header class="top">
-<h1 class="me">Aparup Ghosh</h1>
-<nav aria-label="Main"><a href="#papers">Papers</a> <a href="#research">Research</a> <a href="#experience">Experience</a> <a href="#about">About</a> <a href="aparup-ghosh-cv.pdf">CV</a> <a href="mailto:aparupghosh08@gmail.com">Email</a></nav>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar-top">
+<div class="wrap">
+
+<button class="icon-button burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="index.html" aria-current="page">About</a>
+<a href="publications.html">Publications</a>
+<a href="projects.html">Projects</a>
+<a href="experience.html">Experience</a>
+<a href="aparup-ghosh-cv.pdf">CV</a>
+<a href="contact.html">Contact</a>
+<button class="icon-button theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</nav>
+</div>
 </header>
 
-<main>
+<main class="wrap" id="main">
+<h1 class="title">Aparup Ghosh</h1>
 
-<!-- ============================== first screen -->
-<div class="pair intro">
-<div>
-<p class="lead">I build efficient vision models for satellite and aerial images. They find what changed between two dates, and they map landslides and floods.</p>
-<p class="now">Final-year B.Tech student at IIEST Shibpur, India, supervised by Prof. Arindam Biswas. Looking for graduate and research positions from Fall 2027.</p>
-
-<section class="papers" id="papers">
-<h2>Papers</h2>
-<ul>
-<li>
-<h3><a href="bmd-cd.html">Temporally Ordered <span class="nb">Region-Token</span> Mamba with <span class="nb">Logit-Space</span> Diffusion for Remote Sensing Change Detection</a></h3>
-<p class="by">Maneet Chatterjee*, <b>Aparup Ghosh</b>*, Anuvab Sen, Udayon Sen, Arnav Aditya, Yixin Zhang</p>
-<p class="at"><span>WACV 2027</span> <a href="https://arxiv.org/abs/2609.27149">arXiv</a> <a href="https://arxiv.org/pdf/2609.27149">PDF</a> <a href="https://github.com/Aparup2139/BMD-CD_Remote_Sensing_Change_Detection">Code</a></p>
-</li>
-<li>
-<h3><a href="aas-u-net.html"><span class="nb">AAS-U-Net</span>: A Lightweight <span class="nb">Axial-Attention</span> Swin <span class="nb">U-Net</span> for Natural Disaster Segmentation using Remote Sensing Images</a></h3>
-<p class="by"><b>Aparup Ghosh</b>, Arindam Biswas</p>
-<p class="at"><span>IEEE SPACE 2026, Bengaluru</span></p>
-</li>
-<li>
-<h3><span class="nb">Topology-Constrained</span> <span class="nb">Graph-Mamba</span> with Logit Diffusion for Change Detection</h3>
-<p class="by">Maneet Chatterjee, <b>Aparup Ghosh</b>, Anuvab Sen, Udayon Sen</p>
-<p class="at"><span>MONTI workshop, CVPR 2026</span> <a href="https://sites.google.com/view/monti2026/home">Workshop page</a></p>
-</li>
-</ul>
-<p class="aside">*&nbsp;Equal contribution</p>
-</section>
-</div>
-
-<figure data-figure="bmd-cd">
-<div class="tiles">
-<div class="cmp" data-part="main" data-first="before" data-second="after">
-<img src="img/whu-before.webp" width="592" height="592" alt="Aerial photo of an empty field with one small white building." fetchpriority="high">
-<img src="img/whu-after.webp" width="592" height="592" alt="The same place later, filled with large houses with brown roofs." class="over">
-<span class="tag">Before</span><span class="tag end">After</span>
+<div class="profile">
+<div class="panel face">
+<!-- To use a photo, put it at img/photo.jpg and replace everything inside this panel with:
+<img class="photo" src="img/photo.jpg" width="250" height="250" alt="Aparup Ghosh"> -->
+<div class="cmp" data-first="before" data-second="after">
+<img src="img/whu-before.webp" width="592" height="592" alt="Aerial photo of an empty field.">
+<img src="img/whu-after.webp" width="592" height="592" alt="The same place later, filled with houses." class="over">
 <span class="line" aria-hidden="true"></span>
 <input type="range" min="0" max="100" value="50" aria-label="Move the line between the before and after photos">
 </div>
-<div class="tile" data-part="truth"><img src="img/whu-truth.png" width="592" height="592" alt="Ground truth map: the outlines of the new houses in white on black."><span class="tag">Ground truth</span></div>
-<div class="tile" data-part="ours"><img src="img/whu-ours.png" width="592" height="592" alt="BMD-CD change map: the same houses in white, with thin red and blue errors along some edges."><span class="tag mine"><span class="nb">BMD-CD</span></span></div>
+<p>One place, two dates. Drag to compare, or <a href="bmd-cd.html">see what my model finds</a>.</p>
 </div>
-<figcaption>Drag the line to compare two photos of one place from the <span class="nb">WHU-CD</span> test set. The map from our model, <span class="nb">BMD-CD</span>, marks each changed pixel: <span class="key f">found</span>, <span class="key a">false alarm</span>, <span class="key m">missed</span>.</figcaption>
-</figure>
+<div class="panel position">
+<h2>B.Tech Student</h2>
+<p>Department of Information Technology<br>IIEST Shibpur</p>
+<p>Kolkata, West Bengal<br>India</p>
+<a class="pill" href="contact.html">Contact Me</a>
+</div>
 </div>
 
-<!-- ============================== research -->
-<div class="research" id="research">
-<section class="block pair">
-<div class="read">
-<h2>Telling real change from everything else</h2>
-<p>Two photos of one place never match. The light is different, the season has turned, the camera has moved. A change detector has to look past all of that and mark only what is really new or gone.</p>
-<p><span class="nb">BMD-CD</span> does this by keeping time in order. It sums up each photo in 64 region tokens and reads every token of the first date before any token of the second, so the new scene is compared with a full account of the old one. A short diffusion process then sharpens the outline of each change.</p>
-<p>On <span class="nb">LEVIR-CD</span> it scores 93.7 F1, the highest of the 21 methods in our comparison. The work grew out of <span class="nb">GMD-CD</span>, our CVPR workshop paper, which passed information between regions along a graph.</p>
-<p class="more"><a href="bmd-cd.html">Read about <span class="nb">BMD-CD</span></a></p>
-</div>
-<figure>
-<div class="tiles">
-<div class="tile"><img src="img/levir-before.webp" width="592" height="592" alt="LEVIR-CD, first date: a road, a house and an open field." loading="lazy"><span class="tag">Before</span></div>
-<div class="tile"><img src="img/levir-after.webp" width="592" height="592" alt="LEVIR-CD, second date: a large grey-roofed building and a new access road on the field." loading="lazy"><span class="tag">After</span></div>
-<div class="tile"><img src="img/levir-ours.png" width="592" height="592" alt="BMD-CD marks the new building in white, with small errors at its edges." loading="lazy"><span class="tag mine"><span class="nb">BMD-CD</span></span></div>
-<div class="tile"><img src="img/dsifn-before.webp" width="592" height="592" alt="DSIFN-CD, first date: dark farmland and a few low buildings." loading="lazy"></div>
-<div class="tile"><img src="img/dsifn-after.webp" width="592" height="592" alt="DSIFN-CD, second date: an industrial site with bright blue roofs." loading="lazy"></div>
-<div class="tile"><img src="img/dsifn-ours.png" width="592" height="592" alt="BMD-CD marks almost the whole site in white." loading="lazy"></div>
-<div class="tile"><img src="img/cdd-before.webp" width="592" height="592" alt="CDD, first date: a road curving through trees around a small compound." loading="lazy"></div>
-<div class="tile"><img src="img/cdd-after.webp" width="592" height="592" alt="CDD, second date: bare pale ground, the road and the compound no longer visible." loading="lazy"></div>
-<div class="tile"><img src="img/cdd-ours.png" width="592" height="592" alt="BMD-CD marks the vanished road and compound in white." loading="lazy"></div>
-</div>
-<figcaption>Test pairs from <span class="nb">LEVIR-CD</span>, <span class="nb">DSIFN-CD</span> and CDD. In the last one, the road and the compound are gone.</figcaption>
-</figure>
-</section>
-
-<section class="block pair">
-<div class="read">
-<h2>Mapping landslides and floods with a small model</h2>
-<p>A landslide can be tiny in a satellite image. In one of our test tiles it covers 14 of 16,384 pixels, so a model that marks nothing at all would still be 99.9% accurate.</p>
-<p><span class="nb">AAS-U-Net</span> adds attention to a <span class="nb">U-Net</span> only where it is cheap. Swin attention runs at the smallest feature map. At the levels just above it, averages over rows and columns stand in for full attention. A small module then strengthens edges on the way to the decoder.</p>
-<p>Of the five models we trained, it has the best Dice score on landslides and on floods, with 15.1 million parameters. That is less than half of the next smallest.</p>
-<p class="more"><a href="aas-u-net.html">Read about <span class="nb">AAS-U-Net</span></a></p>
-</div>
-<div class="two">
-<figure data-figure="aas-u-net">
-<div class="tiles">
-<div class="tile" data-part="main"><img src="img/slide2-input.webp" width="640" height="640" alt="Satellite image of a dark forested slope with bright ground along the top." loading="lazy"><span class="tag">Satellite image</span></div>
-<div class="tile" data-part="truth"><img src="img/slide2-truth.png" width="128" height="128" alt="Ground truth: five small landslides in white." class="exact" loading="lazy"><span class="tag">Ground truth</span></div>
-<div class="tile" data-part="ours"><img src="img/slide2-ours.png" width="128" height="128" alt="AAS-U-Net finds three of the five landslides and misses the two smallest." class="exact" loading="lazy"><span class="tag mine"><span class="nb">AAS-U-Net</span></span></div>
-</div>
-<figcaption>One tile from Landslide4Sense at the model’s own resolution: <span class="key f">found</span>, <span class="key a">false alarm</span>, <span class="key m">missed</span>. The smallest landslides are still the hard part.</figcaption>
-</figure>
-<div class="size">
-<table>
-<thead><tr><th scope="col">Model</th><th scope="col" style="text-align:left">Parameters (M)</th><th scope="col">Dice, landslides</th><th scope="col">Dice, floods</th></tr></thead>
-<tbody>
-<tr class="mine"><th scope="row">AAS-<span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:7.3"></i>15.1</span></td><td>77.0</td><td>71.5</td></tr>
-<tr><th scope="row"><span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:15.0"></i>31.0</span></td><td>76.6</td><td>70.8</td></tr>
-<tr><th scope="row">Attention <span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:15.2"></i>31.4</span></td><td>76.7</td><td>70.5</td></tr>
-<tr><th scope="row">DeepLabV3+</th><td class="bar"><span><i style="--v:20.3"></i>42.0</span></td><td>70.1</td><td>71.4</td></tr>
-<tr><th scope="row">Swin <span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:72.0"></i>149.1</span></td><td>76.3</td><td>70.9</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<section class="block list">
-<h2>In progress</h2>
-<ul>
-<li>
-<h3>Workload, fatigue and attention from EEG</h3>
-<p class="what">My final-year project, with Diya Ghosh and Arnab Kumar Kundu, guided by Prof. Santi Prasad Maity. One transformer estimates all three from the same recording. Each electrode is a token, and attention between two electrodes depends on how strongly they are coupled and how far apart they sit.</p>
-</li>
-<li>
-<h3>Disaster maps from fewer labels</h3>
-<p class="what">A journal extension of <span class="nb">AAS-U-Net</span>. Self-supervised pre-training lets the model learn from satellite images that nobody has labelled.</p>
-</li>
-</ul>
-</section>
-</div>
-
-<!-- ============================== experience and code -->
-<section class="block list" id="experience">
-<h2>Experience</h2>
-<ul>
-<li>
-<div><h3>Neurologic AI</h3><p class="when">Engineering intern, summer 2026</p></div>
-<p class="what">Fine-tuned vision-language models and built the data pipelines behind them. Was product owner of Corporate Cowork, an agent tool that runs next to the company’s CorporateGPT, and built the SDK that connects the two.</p>
-</li>
-<li>
-<div><h3>Glidey.Ai</h3><p class="when">Engineering intern, July to November 2025</p></div>
-<p class="what">Built question answering over Jira, Confluence and GitHub with retrieval-augmented generation, then added a knowledge graph to improve what it retrieves. Wrote an agent for questions that span several documents.</p>
-</li>
-</ul>
-</section>
-
-<section class="block list" id="code">
-<h2>Code</h2>
-<ul>
-<li>
-<h3><a href="https://github.com/Aparup2139/BMD-CD_Remote_Sensing_Change_Detection"><span class="nb">BMD-CD</span></a></h3>
-<p class="what">Training, inference and evaluation for the WACV paper, in PyTorch.</p>
-</li>
-<li>
-<h3><a href="https://github.com/Aparup2139/SE-Agent">SE-Agent</a></h3>
-<p class="what">A coding agent that takes a feature request in plain language, plans it, writes it, runs the tests in a sandbox and reviews its own work. Built on Google ADK, with NVIDIA NIM, Gemini or local models through Ollama.</p>
-</li>
-<li>
-<h3><a href="https://github.com/Aparup2139/MRI-Image-Segmentation-using-U-Netmer">MRI segmentation</a></h3>
-<p class="what">Outlines brain tumours in MRI scans with a <span class="nb">U-Net</span> and transformer blocks, in PyTorch.</p>
-</li>
-<li>
-<h3><a href="https://github.com/Aparup2139/Food-Classification-using-CNN">Food classifier</a></h3>
-<p class="what">A convolutional network that names the dish in a photo. This second-year project is what led me to research.</p>
-</li>
-</ul>
-</section>
-
-<!-- ============================== about and contact -->
-<section class="block list" id="about">
+<section class="panel about">
 <h2>About</h2>
-<ul class="facts">
-<li>B.Tech in Information Technology, IIEST Shibpur, 2023 to 2027</li>
-<li>CGPA 8.69 out of 10</li>
-<li>Based in Kolkata, India</li>
-</ul>
-<div class="tell">
-<p class="what">In my second year I built a small network that classifies photos of food. Prof. Arindam Biswas, who guided the project, encouraged me to read more and research it properly. After a few months I couldn’t stop reading, and I decided to build my career in this field.</p>
-<p class="what">I want to stay in academia and keep exploring computer vision, a field I find beautiful.</p>
-</div>
+<p>I am a final-year B.Tech student in Information Technology at the <a href="https://www.iiests.ac.in/">Indian Institute of Engineering Science and Technology (IIEST), Shibpur</a>, supervised by Prof. Arindam Biswas. I build efficient vision models for satellite and aerial images. They <a href="bmd-cd.html">find what changed between two dates</a>, and they <a href="aas-u-net.html">map landslides and floods</a>.</p>
+<p>I have worked as an engineering intern at Neurologic AI, on vision-language models and agents, and at Glidey.Ai, on retrieval and knowledge graphs. My final-year project estimates workload, fatigue and attention from EEG.</p>
+<p>I want to stay in academia and keep exploring computer vision, a field I find beautiful. I am looking for graduate and research positions from Fall 2027.</p>
 </section>
 
-<section class="block list" id="contact">
-<h2>Contact</h2>
-<ul class="facts">
-<li><a href="https://github.com/Aparup2139">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/aparup-ghosh-001777294">LinkedIn</a></li>
-<li><a href="https://arxiv.org/abs/2609.27149">arXiv</a></li>
-<li><a href="aparup-ghosh-cv.pdf">CV (PDF)</a></li>
+<section class="sec">
+<h2>Research Interests</h2>
+<ul class="grid">
+<li>Computer Vision</li>
+<li>Remote Sensing</li>
+<li>Change Detection</li>
+<li>Disaster Mapping</li>
+<li>Mamba and Diffusion Models</li>
+<li>EEG Signal Analysis</li>
 </ul>
-<p class="tell"><a class="mail" href="mailto:aparupghosh08@gmail.com">aparupghosh08@gmail.com</a></p>
 </section>
 
+<section class="sec">
+<h2><a href="experience.html">Education and Experience</a></h2>
+<ol class="time">
+<li><p class="when">2023 to 2027</p><div><h3>B.Tech, Information Technology</h3><p>IIEST Shibpur</p></div></li>
+<li><p class="when">Summer 2026</p><div><h3>Engineering Intern</h3><p>Neurologic AI</p></div></li>
+<li><p class="when">July to November 2025</p><div><h3>Engineering Intern</h3><p>Glidey.Ai</p></div></li>
+</ol>
+</section>
+
+<section class="sec">
+<h2><a href="publications.html">Selected Publications</a></h2>
+<ol class="pubs">
+<li>
+<h3><a href="bmd-cd.html">Temporally Ordered <span class="nb">Region-Token</span> Mamba with <span class="nb">Logit-Space</span> Diffusion for Remote Sensing Change Detection</a></h3>
+<p>Maneet Chatterjee*, <span class="me-too">Aparup Ghosh</span>*, Anuvab Sen, Udayon Sen, Arnav Aditya, Yixin Zhang</p>
+<p><em>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), Applications Track, 2027</em></p>
+
+<p class="btns"><a href="bmd-cd.html">Details</a> <a href="https://arxiv.org/abs/2609.27149">arXiv</a> <a href="https://arxiv.org/pdf/2609.27149">PDF</a> <a href="https://github.com/Aparup2139/BMD-CD_Remote_Sensing_Change_Detection">Code</a></p>
+</li>
+<li>
+<h3><a href="aas-u-net.html"><span class="nb">AAS-U-Net</span>: A Lightweight <span class="nb">Axial-Attention</span> Swin <span class="nb">U-Net</span> for Natural Disaster Segmentation using Remote Sensing Images</a></h3>
+<p><span class="me-too">Aparup Ghosh</span>, Arindam Biswas</p>
+<p><em>IEEE Space, Aerospace and Defence Conference (SPACE), Bengaluru, 2026</em></p>
+
+<p class="btns"><a href="aas-u-net.html">Details</a> <a href="https://ieeespace.org/wp-content/uploads/2026/07/IEEE-SPACE-2026_Program_18.07.2026.pdf">Programme</a></p>
+</li>
+<li>
+<h3><span class="nb">Topology-Constrained</span> <span class="nb">Graph-Mamba</span> with Logit Diffusion for Change Detection</h3>
+<p>Maneet Chatterjee, <span class="me-too">Aparup Ghosh</span>, Anuvab Sen, Udayon Sen</p>
+<p><em>MONTI Workshop at CVPR, 2026 (non-archival)</em></p>
+
+<p class="btns"><a href="https://sites.google.com/view/monti2026/home">Workshop page</a></p>
+</li>
+</ol>
+<p class="fine">* Equal contribution</p>
+</section>
+
+<section class="social" aria-label="Contact and profiles">
+<ul>
+<li><a href="aparup-ghosh-cv.pdf" aria-label="CV (PDF)" title="CV"><svg viewBox="0 0 576 512" aria-hidden="true"><path fill="currentColor" d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l80 0 0-112c0-35.3 28.7-64 64-64l176 0 0-165.5c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM240 380c-11 0-20 9-20 20l0 128c0 11 9 20 20 20s20-9 20-20l0-28 12 0c33.1 0 60-26.9 60-60s-26.9-60-60-60l-32 0zm32 80l-12 0 0-40 12 0c11 0 20 9 20 20s-9 20-20 20zm96-80c-11 0-20 9-20 20l0 128c0 11 9 20 20 20l32 0c28.7 0 52-23.3 52-52l0-64c0-28.7-23.3-52-52-52l-32 0zm20 128l0-88 12 0c6.6 0 12 5.4 12 12l0 64c0 6.6-5.4 12-12 12l-12 0zm88-108l0 128c0 11 9 20 20 20s20-9 20-20l0-44 28 0c11 0 20-9 20-20s-9-20-20-20l-28 0 0-24 28 0c11 0 20-9 20-20s-9-20-20-20l-48 0c-11 0-20 9-20 20z"/></svg></a></li>
+<li><a href="mailto:aparupghosh08@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a></li>
+<li><a href="https://github.com/Aparup2139" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></a></li>
+<li><a href="https://www.linkedin.com/in/aparup-ghosh-001777294" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg></a></li>
+<li><a href="https://arxiv.org/abs/2609.27149" aria-label="arXiv" title="arXiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg></a></li>
+</ul>
+<p>The best way to reach me is by email.</p>
+</section>
 </main>
+<footer class="foot">© 2026 Aparup Ghosh. Layout after the <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.</footer>
 </body>
 </html>
