@@ -289,6 +289,11 @@ thead [aria-sort="descending"] button::before { content: ""; display: inline-blo
   .pt.l .lab { right: 23px; }
 }
 
+/* very narrow windows: a slimmer cut of the same font keeps the menu on one line */
+@media (max-width: 359px) {
+  .top nav { font-size: .94rem; font-stretch: 82%; gap: 4px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
