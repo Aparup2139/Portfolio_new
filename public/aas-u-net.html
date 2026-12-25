@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAS-U-Net, mapping landslides and floods (IEEE SPACE 2026)</title>
+<meta name="description" content="AAS-U-Net is a small segmentation network for landslides and floods in satellite images. It has 15.1 million parameters and the best Dice score of five models on both tasks. IEEE SPACE 2026.">
+<meta name="author" content="Aparup Ghosh">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AAS-U-Net, mapping landslides and floods (IEEE SPACE 2026)">
+<meta property="og:description" content="AAS-U-Net is a small segmentation network for landslides and floods in satellite images. It has 15.1 million parameters and the best Dice score of five models on both tasks. IEEE SPACE 2026.">
+<meta property="og:image" content="/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/slide2-input.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/site.js" defer blocking="render"></script>
+</head>
+<body class="paper-page">
+<a class="skip" href="#overview">Skip to the overview</a>
+<header class="top">
+<p class="me"><a href="index.html">Aparup Ghosh</a></p>
+<nav aria-label="Main"><a href="index.html#papers">Papers</a> <a href="index.html#research">Research</a> <a href="index.html#experience">Experience</a> <a href="index.html#about">About</a> <a href="aparup-ghosh-cv.pdf">CV</a> <a href="mailto:aparupghosh08@gmail.com">Email</a></nav>
+</header>
+
+<main class="split">
+<div class="rail"><ul class="parts"><li><a href="#overview">Overview</a></li><li><a href="#inputs">What it sees</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#ablation">What each part adds</a></li><li><a href="#limits">Limits</a></li><li><a href="#cite">Cite</a></li></ul></div>
+<article class="sheet">
+<h1><span class="nb">AAS-U-Net</span>: A Lightweight <span class="nb">Axial-Attention</span> Swin <span class="nb">U-Net</span> for Natural Disaster Segmentation using Remote Sensing Images</h1>
+<p class="people"><b>Aparup Ghosh</b>, Arindam Biswas</p>
+<p class="places">Department of Information Technology, IIEST Shibpur</p>
+<p class="out"><span>IEEE SPACE 2026, Bengaluru, 19 to 21 July</span> <a href="https://ieeespace.org/wp-content/uploads/2026/07/IEEE-SPACE-2026_Program_18.07.2026.pdf">Conference programme (PDF)</a></p>
+
+<figure class="viewer three" data-set>
+<div class="pick" role="group" aria-label="Choose an example">
+<button type="button" value="t1" aria-pressed="false">Tile 1</button>
+<button type="button" value="t2" aria-pressed="true">Tile 2</button>
+<button type="button" value="t3" aria-pressed="false">Tile 3</button>
+</div>
+<div class="tiles">
+<div class="cmp" data-part="main" data-first="the satellite image" data-second="the prediction">
+<img src="img/slide2-input.webp" width="640" height="640" alt="Satellite image of a dark forested slope with bright ground along the top." data-img="a">
+<img src="img/slide2-ours.png" width="128" height="128" alt="The prediction finds three landslides, partly, and misses two small ones, in blue." data-img="b" class="over exact">
+<span class="tag">Satellite image</span><span class="tag end mine"><span class="nb">AAS-U-Net</span></span>
+<span class="line" aria-hidden="true"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Move the line between the satellite image and the prediction">
+</div>
+<div class="tile" data-part="truth"><img src="img/slide2-truth.png" width="128" height="128" alt="Ground truth: five small landslides." data-img="truth" class="exact"><span class="tag">Ground truth</span></div>
+<div class="tile" data-part="ours"><img src="img/slide2-prob.png" width="128" height="128" alt="Probability map: high at three of the landslides, faint at a fourth." data-img="prob" class="exact"><span class="tag">Probability</span></div>
+</div>
+<script type="application/json">{"t1": {"name": "Tile 1", "say": "Tile 1 goes wrong: the model marks the bright slope above the landslide instead of the landslide.", "img": {"a": ["img/slide1-input.webp", "Satellite image, very bright on the left, with a dark valley on the right."], "b": ["img/slide1-ours.png", "The prediction marks a patch above the landslide in red and misses the landslide, in blue."], "truth": ["img/slide1-truth.png", "Ground truth: one small landslide at the right edge."], "prob": ["img/slide1-prob.png", "Probability map: high just above the landslide."]}}, "t2": {"name": "Tile 2", "say": "Tile 2 has five landslides. The model finds the three largest and misses the two smallest.", "img": {"a": ["img/slide2-input.webp", "Satellite image of a dark forested slope with bright ground along the top."], "b": ["img/slide2-ours.png", "The prediction finds three landslides, partly, and misses two small ones, in blue."], "truth": ["img/slide2-truth.png", "Ground truth: five small landslides."], "prob": ["img/slide2-prob.png", "Probability map: high at three of the landslides, faint at a fourth."]}}, "t3": {"name": "Tile 3", "say": "Tile 3 has one landslide of 14 pixels, and the model finds 9 of them.", "img": {"a": ["img/slide3-input.webp", "Satellite image of a green hillside."], "b": ["img/slide3-ours.png", "The prediction marks the landslide in white, with a few missed pixels in blue."], "truth": ["img/slide3-truth.png", "Ground truth: one tiny landslide near the bottom."], "prob": ["img/slide3-prob.png", "Probability map: one small bright spot."]}}}</script>
+<figcaption><span data-say aria-live="polite">Tile 2 has five landslides. The model finds the three largest and misses the two smallest.</span> Pixels in the map: <span class="key f">found</span>, <span class="key a">false alarm</span>, <span class="key m">missed</span>. Probability is the output before the cut-off. The tiles are the first three with a landslide in the test set, not the best ones, and come from an earlier training run of the same model (76.8 Dice).</figcaption>
+</figure>
+
+<section class="part" id="overview">
+<h2>Overview</h2>
+<p>After a landslide or a flood, maps of the damage are needed quickly, and often on modest hardware. The damaged area is a tiny part of the image, so a network can be right about almost every pixel and still miss what matters.</p>
+<p><span class="nb">AAS-U-Net</span> is a <span class="nb">U-Net</span> that uses attention only where it is cheap, at the deepest and smallest feature maps. It has 15.1 million parameters, less than half of a plain <span class="nb">U-Net</span>, and takes 5 to 6 ms per tile on a P100.</p>
+<p>Of the five models we trained under the same conditions, it has the best Dice and IoU on both landslides and floods. The gains in accuracy are small. The gain in size and speed is not.</p>
+</section>
+
+<section class="part" id="inputs">
+<h2>What it sees</h2>
+<p>Colour alone is often not enough. In the landslide below, the RGB image is washed out, but the scar stands out in the vegetation index. For floods the input is radar, which works through cloud and at night; open water shows up dark.</p>
+<figure class="wide">
+<div class="inputs"><p class="name">Landslide4Sense</p><div><div class="tile"><img src="img/in-slide-rgb.webp" width="384" height="384" alt="Washed-out satellite image of a hillside." loading="lazy"></div><p>Colour</p></div><div><div class="tile"><img src="img/in-slide-ndvi.webp" width="384" height="384" alt="Vegetation index: the landslide scar is dark." loading="lazy"></div><p>Vegetation (NDVI)</p></div><div><div class="tile"><img src="img/in-slide-slope.webp" width="384" height="384" alt="Slope map of the same tile." loading="lazy"></div><p>Slope</p></div><div><div class="tile"><img src="img/in-slide-elevation.webp" width="384" height="384" alt="Elevation map: a ridge runs across the tile." loading="lazy"></div><p>Elevation</p></div><div><div class="tile"><img src="img/in-slide-label.webp" width="384" height="384" alt="Label: a curved landslide at the left edge." loading="lazy"></div><p>Label</p></div></div>
+<div class="inputs"><p class="name">Sen1Floods11</p><div><div class="tile"><img src="img/in-flood-vv.webp" width="384" height="384" alt="Radar image with a dark river across fields." loading="lazy"></div><p>Radar, VV</p></div><div><div class="tile"><img src="img/in-flood-vh.webp" width="384" height="384" alt="Second radar polarisation of the same tile." loading="lazy"></div><p>Radar, VH</p></div><div><div class="tile"><img src="img/in-flood-ratio.webp" width="384" height="384" alt="Ratio of the two radar channels." loading="lazy"></div><p>VV / VH</p></div><div><div class="tile"><img src="img/in-flood-label.webp" width="384" height="384" alt="Label: the river and flooded patches in blue." loading="lazy"></div><p>Label</p></div><div><div class="tile"><img src="img/in-flood-overlay.webp" width="384" height="384" alt="The label drawn in red over the radar image." loading="lazy"></div><p>Label on VV</p></div></div>
+<figcaption>Samples from the two datasets with their hand-made labels. These are inputs, not predictions.</figcaption>
+</figure>
+<p>Landslide4Sense gives 3,799 tiles with six channels each. From Sen1Floods11 we cut 446 hand-labelled scenes into 7,136 tiles with three channels. Every tile is 128 pixels wide, and each dataset is split 60/20/20 so that no scene appears in two parts.</p>
+</section>
+
+<section class="part" id="method">
+<h2>Method</h2>
+<figure class="wide swipe">
+<a href="img/aas-overview.webp"><img src="img/aas-overview.webp" srcset="img/aas-overview-s.webp 1200w, img/aas-overview.webp 2400w" sizes="(max-width: 1040px) 92vw, 960px" width="2400" height="1285" loading="lazy" alt="Diagram of AAS-U-Net: a four-level U-Net with axial attention at the deep levels, a Swin Transformer block at the bottleneck, and detail enhancement with attention gates on the skip connections."></a>
+<figcaption>Figure 4 of the paper. Select it to see it at full size.</figcaption>
+</figure>
+<ul class="steps">
+<li><h3>Swin attention at the bottleneck</h3><p>At the smallest feature map, a Swin Transformer block compares positions inside 4 × 4 windows, then shifts the windows so that information can cross their borders.</p></li>
+<li><h3>Axial Attention Lite</h3><p>The module averages every row and every column, turns the two profiles into gates and multiplies them back in. Each position learns about its whole row and column at almost no cost.</p></li>
+<li><h3>Spatial Detail Enhancement</h3><p>Subtracting a 3 × 3 local average leaves the edges, which the module strengthens before the features reach the decoder. The averaging also calms radar speckle.</p></li>
+<li><h3>A loss for rare pixels</h3><p>Affected pixels count five times in the cross-entropy. A Tversky term punishes a miss more than a false alarm (0.6 against 0.4), and a third term adds weight along boundaries.</p></li>
+</ul>
+</section>
+
+<section class="part" id="results">
+<h2>Results</h2>
+<div class="table">
+<div class="head"><h3>Size against accuracy</h3></div>
+<div class="scroll">
+<table>
+<thead><tr><th scope="col">Model</th><th scope="col" style="text-align:left">Parameters (M)</th><th scope="col">GFLOPs</th><th scope="col">Dice, landslides</th><th scope="col">Dice, floods</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row">AAS-<span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:7.3"></i>15.1</span></td><td>8.5</td><td>77.0</td><td>71.5</td></tr>
+<tr><th scope="row"><span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:15.0"></i>31.0</span></td><td>27.4</td><td>76.6</td><td>70.8</td></tr>
+<tr><th scope="row">Attention <span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:15.2"></i>31.4</span></td><td>28.0</td><td>76.7</td><td>70.5</td></tr>
+<tr><th scope="row">DeepLabV3+</th><td class="bar"><span><i style="--v:20.3"></i>42.0</span></td><td>21.8</td><td>70.1</td><td>71.4</td></tr>
+<tr><th scope="row">Swin <span class="nb">U-Net</span></th><td class="bar"><span><i style="--v:72.0"></i>149.1</span></td><td>19.8</td><td>76.3</td><td>70.9</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="table">
+<div class="head"><h3>Landslides, Landslide4Sense</h3></div>
+<div class="scroll">
+<table class="ranked">
+<thead><tr><th scope="col">Model</th><th scope="col">Dice</th><th scope="col">IoU</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col" class="extra">Accuracy</th><th scope="col">ms</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row">AAS-U-Net</th><td class="best">77.03</td><td class="best">62.64</td><td>82.18</td><td class="best">72.64</td><td class="extra">98.07</td><td class="best">6.20</td></tr>
+<tr><th scope="row">Attention U-Net</th><td>76.74</td><td>62.26</td><td>84.68</td><td>70.16</td><td class="best extra">98.10</td><td>10.80</td></tr>
+<tr><th scope="row">U-Net</th><td>76.61</td><td>62.09</td><td class="best">84.76</td><td>69.89</td><td class="extra">98.09</td><td>9.56</td></tr>
+<tr><th scope="row">Swin U-Net</th><td>76.32</td><td>61.71</td><td>80.39</td><td>72.49</td><td class="extra">97.99</td><td>23.10</td></tr>
+<tr><th scope="row">DeepLabV3+</th><td>70.10</td><td>53.96</td><td>75.90</td><td>65.12</td><td class="extra">97.52</td><td>16.93</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="table">
+<div class="head"><h3>Floods, Sen1Floods11</h3></div>
+<div class="scroll">
+<table class="ranked">
+<thead><tr><th scope="col">Model</th><th scope="col">Dice</th><th scope="col">IoU</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col" class="extra">Accuracy</th><th scope="col">ms</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row">AAS-U-Net</th><td class="best">71.52</td><td class="best">55.66</td><td>65.29</td><td class="best">79.10</td><td class="extra">94.72</td><td class="best">4.95</td></tr>
+<tr><th scope="row">DeepLabV3+</th><td>71.40</td><td>55.52</td><td>68.63</td><td>74.41</td><td class="best extra">94.88</td><td>18.91</td></tr>
+<tr><th scope="row">Swin U-Net</th><td>70.87</td><td>55.27</td><td class="best">69.04</td><td>72.15</td><td class="extra">94.20</td><td>21.66</td></tr>
+<tr><th scope="row">U-Net</th><td>70.76</td><td>54.75</td><td>69.03</td><td>72.58</td><td class="extra">94.85</td><td>8.11</td></tr>
+<tr><th scope="row">Attention U-Net</th><td>70.50</td><td>54.44</td><td>63.58</td><td>77.10</td><td class="extra">94.31</td><td>9.19</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="note">In percent; the best value in each column is bold. All five models were trained from scratch for 40 epochs on the same split. Time per tile on a P100.</p>
+</section>
+
+<section class="part" id="ablation">
+<h2>What each part adds</h2>
+<p>Each module was tested alone in the same <span class="nb">U-Net</span>. Axial attention does the most on its own, and the three work best together.</p>
+<div class="table" style="max-width:30rem">
+<table>
+<thead><tr><th scope="col">Modules</th><th scope="col">Dice</th><th scope="col">IoU</th></tr></thead>
+<tbody>
+<tr><th scope="row">Swin block only</th><td>70.65</td><td>54.62</td></tr>
+<tr><th scope="row">Detail module only</th><td>72.35</td><td>56.67</td></tr>
+<tr><th scope="row">Axial attention only</th><td>74.02</td><td>58.75</td></tr>
+<tr class="mine"><th scope="row">All three</th><td>74.81</td><td>59.75</td></tr>
+</tbody>
+</table>
+<p class="note">Landslide4Sense, with a shorter schedule of 20 epochs, so the scores are lower than in the main table.</p>
+</div>
+</section>
+
+<section class="part" id="limits">
+<h2>Limits</h2>
+<ul>
+<li>The accuracy gains are small: 0.3 points of Dice over Attention <span class="nb">U-Net</span> on landslides, and 0.1 over DeepLabV3+ on floods.</li>
+<li>It finds more but is less exact. Recall is the best of the five on both tasks, while precision is below the plain <span class="nb">U-Net</span>.</li>
+<li>Speed was measured on a P100, not on an edge device.</li>
+<li>The scores come from our own split, so they cannot be compared directly with other papers.</li>
+</ul>
+</section>
+
+<section class="part cite" id="cite">
+<h2>Cite</h2>
+<pre id="bib">@inproceedings{ghosh2026aasunet,
+  title     = {AAS-U-Net: A Lightweight Axial-Attention Swin U-Net for Natural Disaster Segmentation using Remote Sensing Images},
+  author    = {Ghosh, Aparup and Biswas, Arindam},
+  booktitle = {IEEE Space, Aerospace and Defence Conference (SPACE)},
+  address   = {Bengaluru, India},
+  year      = {2026}
+}</pre>
+<button class="copy" type="button" data-copy="#bib">Copy BibTeX</button>
+</section>
+
+<p class="next"><a href="index.html">Back to all work</a> <a href="bmd-cd.html">Next paper: <span class="nb">BMD-CD</span></a></p>
+</article>
+</main>
+</body>
+</html>

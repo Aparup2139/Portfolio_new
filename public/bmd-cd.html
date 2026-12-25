@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMD-CD, change detection in remote sensing (WACV 2027)</title>
+<meta name="description" content="BMD-CD finds what changed between two satellite or aerial images. It reads the two dates in order with a Mamba model, then sharpens the change map with a short diffusion process. WACV 2027.">
+<meta name="author" content="Aparup Ghosh">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMD-CD, change detection in remote sensing (WACV 2027)">
+<meta property="og:description" content="BMD-CD finds what changed between two satellite or aerial images. It reads the two dates in order with a Mamba model, then sharpens the change map with a short diffusion process. WACV 2027.">
+<meta property="og:image" content="/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/whu-before.webp" as="image">
+<link rel="preload" href="img/whu-after.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/site.js" defer blocking="render"></script>
+</head>
+<body class="paper-page">
+<a class="skip" href="#overview">Skip to the overview</a>
+<header class="top">
+<p class="me"><a href="index.html">Aparup Ghosh</a></p>
+<nav aria-label="Main"><a href="index.html#papers">Papers</a> <a href="index.html#research">Research</a> <a href="index.html#experience">Experience</a> <a href="index.html#about">About</a> <a href="aparup-ghosh-cv.pdf">CV</a> <a href="mailto:aparupghosh08@gmail.com">Email</a></nav>
+</header>
+
+<main class="split">
+<div class="rail"><ul class="parts"><li><a href="#overview">Overview</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#ablation">What each part adds</a></li><li><a href="#cost">Cost</a></li><li><a href="#limits">Limits</a></li><li><a href="#cite">Cite</a></li></ul></div>
+<article class="sheet">
+<h1>Temporally Ordered <span class="nb">Region-Token</span> Mamba with <span class="nb">Logit-Space</span> Diffusion for Remote Sensing Change Detection</h1>
+<p class="people">Maneet Chatterjee<sup>1</sup>*, <b>Aparup Ghosh</b><sup>1</sup>*, Anuvab Sen<sup>2</sup>, Udayon Sen<sup>3</sup>, Arnav Aditya<sup>4</sup>, Yixin Zhang<sup>5</sup></p>
+<p class="places"><sup>1</sup>&nbsp;IIEST Shibpur, <sup>2</sup>&nbsp;Georgia Institute of Technology, <sup>3</sup>&nbsp;Nanyang Technological University, <sup>4</sup>&nbsp;IIT Delhi, <sup>5</sup>&nbsp;Duke University. *&nbsp;Equal contribution. Corresponding authors: Anuvab Sen and Yixin Zhang.</p>
+<p class="out"><span>WACV 2027, Applications Track</span> <a href="https://arxiv.org/abs/2609.27149">arXiv</a> <a href="https://arxiv.org/pdf/2609.27149">PDF</a> <a href="https://github.com/Aparup2139/BMD-CD_Remote_Sensing_Change_Detection">Code</a></p>
+
+<figure class="viewer" data-set>
+<div class="pick" role="group" aria-label="Choose an example">
+<button type="button" value="whu" aria-pressed="true"><span class="nb">WHU-CD</span></button>
+<button type="button" value="levir" aria-pressed="false"><span class="nb">LEVIR-CD</span></button>
+<button type="button" value="dsifn" aria-pressed="false"><span class="nb">DSIFN-CD</span></button>
+<button type="button" value="cdd" aria-pressed="false">CDD</button>
+</div>
+<div class="tiles">
+<div class="cmp" data-part="main" data-first="before" data-second="after">
+<img src="img/whu-before.webp" width="592" height="592" alt="Aerial photo of an empty field with one small white building." data-img="a">
+<img src="img/whu-after.webp" width="592" height="592" alt="The same place later, filled with large houses with brown roofs." data-img="b" class="over">
+<span class="tag">Before</span><span class="tag end">After</span>
+<span class="line" aria-hidden="true"></span>
+<input type="range" min="0" max="100" value="50" aria-label="Move the line between before and after">
+</div>
+<div class="tile" data-part="truth"><img src="img/whu-truth.png" width="592" height="592" alt="Ground truth: the outlines of the new houses in white." data-img="truth"><span class="tag">Ground truth</span></div>
+<div class="tile" data-part="ours"><img src="img/whu-ours.png" width="592" height="592" alt="BMD-CD: the same houses in white, with thin errors along some edges." data-img="ours"><span class="tag mine"><span class="nb">BMD-CD</span></span></div>
+<div class="tile"><img src="img/whu-mcd.png" width="592" height="592" alt="M-CD: the same houses, with one false alarm inside a roof and thin edge errors." data-img="mcd"><span class="tag"><span class="nb">M-CD</span></span></div>
+<div class="tile"><img src="img/whu-ddpm.png" width="592" height="592" alt="DDPM-CD: the same houses, with thicker errors along several edges." data-img="ddpm"><span class="tag"><span class="nb">DDPM-CD</span></span></div>
+</div>
+<script type="application/json">{"whu": {"name": "WHU-CD", "say": "WHU-CD: houses fill what was an empty field.", "img": {"a": ["img/whu-before.webp", "Aerial photo of an empty field with one small white building."], "b": ["img/whu-after.webp", "The same place later, filled with large houses with brown roofs."], "truth": ["img/whu-truth.png", "Ground truth: the outlines of the new houses in white."], "ours": ["img/whu-ours.png", "BMD-CD: the same houses in white, with thin errors along some edges."], "mcd": ["img/whu-mcd.png", "M-CD: the same houses, with one false alarm inside a roof and thin edge errors."], "ddpm": ["img/whu-ddpm.png", "DDPM-CD: the same houses, with thicker errors along several edges."]}}, "levir": {"name": "LEVIR-CD", "say": "LEVIR-CD: one large building appears at the bottom, among smaller things that do not count.", "img": {"a": ["img/levir-before.webp", "A road, a house and an open field."], "b": ["img/levir-after.webp", "The same place with a large grey-roofed building and an access road."], "truth": ["img/levir-truth.png", "Ground truth: only the large building is marked."], "ours": ["img/levir-ours.png", "BMD-CD marks the building with small errors at its edges."], "mcd": ["img/levir-mcd.png", "M-CD marks the building with slightly larger errors."], "ddpm": ["img/levir-ddpm.png", "DDPM-CD marks parts of the building wrongly, shown in red."]}}, "dsifn": {"name": "DSIFN-CD", "say": "DSIFN-CD: farmland becomes an industrial site.", "img": {"a": ["img/dsifn-before.webp", "Dark farmland and a few low buildings."], "b": ["img/dsifn-after.webp", "An industrial site with bright blue roofs."], "truth": ["img/dsifn-truth.png", "Ground truth: the whole site is marked."], "ours": ["img/dsifn-ours.png", "BMD-CD marks almost the whole site correctly."], "mcd": ["img/dsifn-mcd.png", "M-CD adds a band of false alarms along the site."], "ddpm": ["img/dsifn-ddpm.png", "DDPM-CD adds a few false alarms near the entrance."]}}, "cdd": {"name": "CDD", "say": "CDD: the road and the compound are gone on the second date.", "img": {"a": ["img/cdd-before.webp", "A road curving through trees around a small compound."], "b": ["img/cdd-after.webp", "Bare pale ground; the road and the compound are no longer visible."], "truth": ["img/cdd-truth.png", "Ground truth: the road network and the compound are marked."], "ours": ["img/cdd-ours.png", "BMD-CD follows the thin roads closely."], "mcd": ["img/cdd-mcd.png", "M-CD adds false alarms beside the compound and misses parts of the road."], "ddpm": ["img/cdd-ddpm.png", "DDPM-CD adds false alarms beside the compound and along the roads."]}}}</script>
+<figcaption><span data-say aria-live="polite"><span class="nb">WHU-CD</span>: houses fill what was an empty field.</span> Pixels in the maps: <span class="key f">found</span>, <span class="key a">false alarm</span>, <span class="key m">missed</span>.</figcaption>
+</figure>
+
+<section class="part" id="overview">
+<h2>Overview</h2>
+<p>Change detection asks which parts of a place are really different between two dates. Most of the difference between two photos is not real change: the light has moved, the season has turned, the camera has tilted. A detector has to ignore all of it without blurring the outline of what did change.</p>
+<p><span class="nb">BMD-CD</span> rests on two choices. It compares the dates in a fixed order, with every region of the first placed before every region of the second. And it treats its first answer as a draft, which a few steps of diffusion then correct directly on the change map.</p>
+<p>On <span class="nb">LEVIR-CD</span> it reaches 93.7 F1, 1.4 points above the best earlier method. On <span class="nb">WHU-CD</span> and CDD it is level with the strongest earlier methods.</p>
+</section>
+
+<section class="part" id="method">
+<h2>Method</h2>
+<figure class="wide swipe">
+<a href="img/bmd-overview.webp"><img src="img/bmd-overview.webp" srcset="img/bmd-overview-s.webp 1052w, img/bmd-overview.webp 2104w" sizes="(max-width: 1040px) 92vw, 960px" width="2104" height="1344" loading="lazy" alt="Diagram of BMD-CD: two images pass through a shared Swin-T encoder at four scales. LightMerge joins the two fine scales, BOMO and LTF the two coarse ones. A top-down decoder makes a coarse map, which a conditional U-Net refines in five steps."></a>
+<figcaption>Figure 1 of the paper. Select it to see it at full size.</figcaption>
+</figure>
+<ol class="steps">
+<li><h3>Encode both photos</h3><p>One <span class="nb">Swin-T</span> backbone, pretrained on ImageNet, reads each photo and returns features at four scales.</p></li>
+<li><h3>Merge the fine scales</h3><p>At the two finest scales, LightMerge joins the absolute difference of the two feature maps with their product, then weighs channels and positions. This keeps small detail and edges.</p></li>
+<li><h3>Compare the coarse scales in order</h3><p>At the two coarsest scales, each map is pooled into 64 region tokens. The ordered Mamba operator (BOMO) lines up all tokens of the first date, then all of the second, and scans them in both directions at linear cost. A second module (LTF) mixes two views of the result with learned sine and cosine weights.</p></li>
+<li><h3>Draft, then refine</h3><p>A top-down decoder produces a coarse change map as raw scores, or logits. A small conditional <span class="nb">U-Net</span> refines it in five denoising steps that start from the draft instead of from noise, and a learned gate blends the two.</p></li>
+</ol>
+<p>Training uses cross-entropy and Dice loss with a small auxiliary loss (weight 0.1) and a diffusion loss (weight 0.5). It runs for 125 epochs with AdamW and batch size 8 on one RTX 4090.</p>
+</section>
+
+<section class="part" id="results">
+<h2>Results</h2>
+<div class="table">
+<div class="head"><h3>Four benchmarks, 21 methods</h3>
+<div class="metric" role="group" aria-label="Measure"><button type="button" value="f1" aria-pressed="true">F1</button><button type="button" value="iou" aria-pressed="false">IoU</button><button type="button" value="oa" aria-pressed="false">Accuracy</button></div></div>
+<div class="scroll">
+<table class="ranked" data-measures>
+<thead><tr><th scope="col">Method</th><th scope="col" class="kind">Kind</th><th scope="col" data-col aria-sort="descending">LEVIR-CD</th><th scope="col" data-col>WHU-CD</th><th scope="col" data-col>DSIFN-CD</th><th scope="col" data-col>CDD</th></tr></thead>
+<tbody>
+<tr class="mine" data-v='{"f1": ["93.7", "96.0", "97.8", "99.0"], "iou": ["88.2", "92.3", "95.7", "97.9"], "oa": ["99.35", "99.78", "99.12", "99.64"]}'><th scope="row">BMD-CD</th><td class="kind">Mamba and diffusion</td><td class="best">93.7</td><td class="best">96.0</td><td class="best">97.8</td><td class="best">99.0</td></tr>
+<tr data-v='{"f1": ["92.3", "95.9", null, "98.5"], "iou": ["85.6", "92.1", null, "97.0"], "oa": ["99.2", "99.6", null, "99.63"]}'><th scope="row">PeftCD</th><td class="kind">Transformer</td><td>92.3</td><td>95.9</td><td>–</td><td>98.5</td></tr>
+<tr data-v='{"f1": ["92.1", "95.3", "97.0", "98.2"], "iou": ["85.0", "91.1", "93.5", "96.3"], "oa": ["99.2", "99.6", "98.9", "99.5"]}'><th scope="row">M-CD</th><td class="kind">Mamba</td><td>92.1</td><td>95.3</td><td>97.0</td><td>98.2</td></tr>
+<tr data-v='{"f1": ["91.9", "92.6", null, null], "iou": ["85.5", "88.9", null, null], "oa": ["99.19", "99.77", null, null]}'><th scope="row">SAM2-CD</th><td class="kind">Transformer</td><td>91.9</td><td>92.6</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["91.1", "92.5", null, null], "iou": ["83.6", "86.1", null, null], "oa": ["99.10", "99.47", null, null]}'><th scope="row">LRNet</th><td class="kind">Boundary</td><td>91.1</td><td>92.5</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["90.9", "92.7", "96.7", "95.6"], "iou": ["83.3", "86.3", "91.3", "91.6"], "oa": ["99.1", "99.4", "97.1", "99.0"]}'><th scope="row">DDPM-CD</th><td class="kind">Diffusion</td><td>90.9</td><td>92.7</td><td>96.7</td><td>95.6</td></tr>
+<tr data-v='{"f1": ["90.7", "93.7", "96.6", "96.0"], "iou": ["83.1", "88.2", "91.4", "91.9"], "oa": ["99.0", "99.5", "97.0", "99.1"]}'><th scope="row">CDMamba</th><td class="kind">Mamba</td><td>90.7</td><td>93.7</td><td>96.6</td><td>96.0</td></tr>
+<tr data-v='{"f1": ["90.4", "88.6", "94.7", "94.6"], "iou": ["82.5", "79.5", "88.7", "89.8"], "oa": ["99.0", "99.12", "93.2", "98.7"]}'><th scope="row">ChangeFormer</th><td class="kind">Transformer</td><td>90.4</td><td>88.6</td><td>94.7</td><td>94.6</td></tr>
+<tr data-v='{"f1": ["90.2", "92.5", "87.5", "94.4"], "iou": ["82.1", "86.1", "77.8", "92.0"], "oa": ["99.0", "99.4", "95.8", "99.0"]}'><th scope="row">ChangeMamba</th><td class="kind">Mamba</td><td>90.2</td><td>92.5</td><td>87.5</td><td>94.4</td></tr>
+<tr data-v='{"f1": ["89.9", "90.9", null, null], "iou": ["81.8", "83.3", null, null], "oa": [null, null, null, null]}'><th scope="row">SaDL-CD</th><td class="kind">Self-supervised</td><td>89.9</td><td>90.9</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["89.7", "92.7", "96.5", "94.3"], "iou": ["81.4", "86.5", "91.3", "90.2"], "oa": ["98.9", "99.4", "97.0", "98.8"]}'><th scope="row">RSMamba</th><td class="kind">Mamba</td><td>89.7</td><td>92.7</td><td>96.5</td><td>94.3</td></tr>
+<tr data-v='{"f1": ["89.3", "90.5", "87.6", "88.9"], "iou": ["80.7", "83.4", "78.0", "80.0"], "oa": ["98.92", "99.3", "92.3", "97.5"]}'><th scope="row">BIT</th><td class="kind">Transformer</td><td>89.3</td><td>90.5</td><td>87.6</td><td>88.9</td></tr>
+<tr data-v='{"f1": ["88.2", "83.5", "66.2", "83.9"], "iou": ["78.8", "71.7", "49.5", "72.1"], "oa": ["98.8", "98.7", "87.3", "96.2"]}'><th scope="row">SNUNet</th><td class="kind">CNN</td><td>88.2</td><td>83.5</td><td>66.2</td><td>83.9</td></tr>
+<tr data-v='{"f1": ["88.1", "83.4", "60.1", "84.0"], "iou": ["78.8", "71.5", "43.0", "71.9"], "oa": ["98.9", "98.8", "87.8", "96.03"]}'><th scope="row">IFNet</th><td class="kind">CNN</td><td>88.1</td><td>83.4</td><td>60.1</td><td>84.0</td></tr>
+<tr data-v='{"f1": ["88.1", "88.3", null, null], "iou": ["78.7", "79.0", null, null], "oa": [null, null, null, null]}'><th scope="row">SeCo</th><td class="kind">Self-supervised</td><td>88.1</td><td>88.3</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["88.0", "84.7", null, null], "iou": ["78.6", "73.4", null, null], "oa": [null, null, null, null]}'><th scope="row">SimSiam</th><td class="kind">Self-supervised</td><td>88.0</td><td>84.7</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["87.9", "88.2", null, null], "iou": ["78.4", "78.9", null, null], "oa": [null, null, null, null]}'><th scope="row">MoCo-v2</th><td class="kind">Self-supervised</td><td>87.9</td><td>88.2</td><td>–</td><td>–</td></tr>
+<tr data-v='{"f1": ["87.7", "91.4", "70.6", "92.1"], "iou": ["78.1", "84.2", "54.5", "85.3"], "oa": ["98.8", "99.3", "82.9", "98.2"]}'><th scope="row">DT-SCN</th><td class="kind">CNN and attention</td><td>87.7</td><td>91.4</td><td>70.6</td><td>92.1</td></tr>
+<tr data-v='{"f1": ["87.3", "82.3", "64.5", "84.1"], "iou": ["77.4", "70.0", "47.8", "72.2"], "oa": ["98.7", "98.5", "88.5", "96.1"]}'><th scope="row">STANet</th><td class="kind">CNN and attention</td><td>87.3</td><td>82.3</td><td>64.5</td><td>84.1</td></tr>
+<tr data-v='{"f1": ["87.2", "87.4", "90.0", null], "iou": ["77.3", "77.6", "81.8", null], "oa": ["98.7", "99.0", "96.7", null]}'><th scope="row">DiffRegCD</th><td class="kind">Diffusion</td><td>87.2</td><td>87.4</td><td>90.0</td><td>–</td></tr>
+<tr data-v='{"f1": ["83.7", "79.8", "59.7", "75.1"], "iou": ["72.0", "66.5", "42.6", "60.1"], "oa": ["98.5", "98.5", "87.6", "94.9"]}'><th scope="row">FC-Siam-conc</th><td class="kind">CNN</td><td>83.7</td><td>79.8</td><td>59.7</td><td>75.1</td></tr>
+</tbody>
+</table>
+</div>
+<button class="all" type="button">Show all 21 methods</button>
+<p class="note">In percent. Select a dataset to sort by it. A dash means no comparable result was published. On <span class="nb">WHU-CD</span> and CDD the best earlier method is within 0.5 points of F1, so we call those on par. DiffRegCD reports the change class only.</p>
+</div>
+<div class="table duo">
+<div>
+<table>
+<thead><tr><th scope="col">Edges, boundary F1</th><th scope="col">LEVIR-CD</th><th scope="col">WHU-CD</th></tr></thead>
+<tbody>
+<tr><th scope="row">DDPM-CD</th><td>84.8</td><td>88.7</td></tr>
+<tr><th scope="row">M-CD</th><td>85.5</td><td>90.0</td></tr>
+<tr><th scope="row">LRNet</th><td>86.8</td><td>90.5</td></tr>
+<tr class="mine"><th scope="row">BMD-CD</th><td>87.7</td><td>91.4</td></tr>
+</tbody>
+</table>
+<p class="note">Predicted edges count as correct within 3 pixels. Shown for methods whose change maps or weights are public.</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">Harder and new places</th><th scope="col">F1</th><th scope="col">IoU</th></tr></thead>
+<tbody>
+<tr><th scope="row">S2Looking</th><td>69.2</td><td>52.9</td></tr>
+<tr><th scope="row">ValaisCD, never trained on</th><td>49.4</td><td>32.8</td></tr>
+<tr><th scope="row">B-FLAIR-test, never trained on</th><td>76.3</td><td>61.7</td></tr>
+</tbody>
+</table>
+<p class="note">Trained on S2Looking only, where the best earlier method we compare with scores 69.0. On <span class="nb">B-FLAIR-test</span>, Dual UNets trained on other data score between 75.9 and 83.1.</p>
+</div>
+</div>
+</section>
+
+<section class="part" id="ablation">
+<h2>What each part adds</h2>
+<p>Diffusion does the most for edges: without it, boundary F1 on <span class="nb">LEVIR-CD</span> falls from 87.7 to 74.5. Order matters too. Alternating the same tokens between the two dates costs 1.3 points of F1.</p>
+<div class="table">
+<div class="head"><h3>Parts added to a plain Mamba model</h3></div>
+<div class="scroll">
+<table class="marks">
+<thead><tr><th scope="col">BOMO</th><th scope="col">LTF</th><th scope="col">Diffusion</th><th scope="col">LEVIR F1</th><th scope="col">LEVIR edges</th><th scope="col">WHU F1</th><th scope="col">WHU edges</th></tr></thead>
+<tbody>
+<tr><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td>88.3</td><td>66.5</td><td>93.9</td><td>80.1</td></tr>
+<tr><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td>90.0</td><td>69.1</td><td>95.5</td><td>82.3</td></tr>
+<tr><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td>89.3</td><td>72.8</td><td>94.4</td><td>84.0</td></tr>
+<tr><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td>90.3</td><td>84.1</td><td>95.3</td><td>88.6</td></tr>
+<tr><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td>91.5</td><td>74.5</td><td>95.7</td><td>85.6</td></tr>
+<tr><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td>91.3</td><td>86.2</td><td>95.5</td><td>90.1</td></tr>
+<tr><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot no" role="img" aria-label="no"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td>92.3</td><td>85.9</td><td>94.4</td><td>89.4</td></tr>
+<tr class="mine"><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td><span class="dot" role="img" aria-label="yes"></span></td><td>93.7</td><td>87.7</td><td>96.0</td><td>91.4</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="table duo">
+<div><table>
+<thead><tr><th scope="col">Order of the tokens</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row">First date, then second</th><td>93.7</td></tr>
+<tr><th scope="row">Alternating between dates</th><td>92.5</td></tr>
+<tr><th scope="row">Random</th><td>91.8</td></tr>
+</tbody>
+</table></div>
+<div><table>
+<thead><tr><th scope="col">Regions per date</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">16</th><td>92.4</td></tr>
+<tr class="mine"><th scope="row">64</th><td>93.7</td></tr>
+<tr><th scope="row">256</th><td>92.9</td></tr>
+</tbody>
+</table></div>
+</div>
+<div class="table duo">
+<div><table>
+<thead><tr><th scope="col">Direction of the scan</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr class="mine"><th scope="row">Both ways</th><td>93.7</td></tr>
+<tr><th scope="row">Forward only</th><td>92.3</td></tr>
+</tbody>
+</table></div>
+<div><table>
+<thead><tr><th scope="col">Denoising evaluations</th><th scope="col">F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>92.6</td></tr>
+<tr><th scope="row">3</th><td>93.0</td></tr>
+<tr class="mine"><th scope="row">5</th><td>93.7</td></tr>
+<tr><th scope="row">10</th><td>93.7</td></tr>
+</tbody>
+</table></div>
+</div>
+<p class="note">F1 on <span class="nb">LEVIR-CD</span>. The setting used in the paper is in blue.</p>
+</section>
+
+<section class="part" id="cost">
+<h2>Cost</h2>
+<p>The full model takes 47 ms for a pair of 256-pixel images on an RTX 4090. Without diffusion it takes 22 ms and scores 91.5 on <span class="nb">LEVIR-CD</span>.</p>
+<figure class="plot">
+<h3>Accuracy against computation on <span class="nb">LEVIR-CD</span></h3>
+<p class="axis-name">F1 score</p>
+<ul class="plane">
+<li class="gy" style="--y:0.0" aria-hidden="true"><b>90</b></li><li class="gy" style="--y:25.0" aria-hidden="true"><b>91</b></li><li class="gy" style="--y:50.0" aria-hidden="true"><b>92</b></li><li class="gy" style="--y:75.0" aria-hidden="true"><b>93</b></li><li class="gy" style="--y:100.0" aria-hidden="true"><b>94</b></li>
+<li class="gx" style="--x:3.65" aria-hidden="true">10</li><li class="gx" style="--x:41.34" aria-hidden="true">100</li><li class="gx" style="--x:79.03" aria-hidden="true">1,000</li>
+<li class="pt" style="--x:4.29;--y:17.50" tabindex="0"><i></i><span class="lab">CDMamba</span><span class="tip">90.7 F1, 10.4 GFLOPs</span></li>
+<li class="pt kin" style="--x:8.20;--y:37.50" tabindex="0"><i></i><span class="lab">Without diffusion</span><span class="tip">91.5 F1, 13.2 GFLOPs</span></li>
+<li class="pt l" style="--x:16.56;--y:57.50" tabindex="0"><i></i><span class="lab">PeftCD</span><span class="tip">92.3 F1, 22.0 GFLOPs</span></li>
+<li class="pt" style="--x:21.40;--y:52.50" tabindex="0"><i></i><span class="lab"><span class="nb">M-CD</span></span><span class="tip">92.1 F1, 29.6 GFLOPs</span></li>
+<li class="pt mine" style="--x:22.74;--y:92.50" tabindex="0"><i></i><span class="lab"><span class="nb">BMD-CD</span></span><span class="tip">93.7 F1, 32.1 GFLOPs</span></li>
+<li class="pt" style="--x:40.02;--y:27.50" tabindex="0"><i></i><span class="lab">LRNet</span><span class="tip">91.1 F1, 92.2 GFLOPs</span></li>
+<li class="pt" style="--x:56.65;--y:10.00" tabindex="0"><i></i><span class="lab">ChangeFormer</span><span class="tip">90.4 F1, 255 GFLOPs</span></li>
+<li class="pt l edge" style="--x:81.93;--y:47.50" tabindex="0"><i></i><span class="lab"><span class="nb">SAM2-CD</span></span><span class="tip">91.9 F1, 1,194 GFLOPs, 1024 px input</span></li>
+<li class="pt l edge" style="--x:91.76;--y:22.50" tabindex="0"><i></i><span class="lab"><span class="nb">DDPM-CD</span></span><span class="tip">90.9 F1, 2,175 GFLOPs</span></li>
+</ul>
+<p class="axis-name">GFLOPs for one image pair, log scale</p>
+<figcaption>Up and to the left is better. Scores for other methods are the published ones; <span class="nb">SAM2-CD</span> takes 1024-pixel images, all others 256.</figcaption>
+</figure>
+<div class="table scroll">
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Params (M)</th><th scope="col">GFLOPs</th><th scope="col">ms</th><th scope="col">LEVIR F1</th><th scope="col">WHU F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">CDMamba</th><td>11.90</td><td>10.4</td><td>15</td><td>90.7</td><td>93.7</td></tr>
+<tr><th scope="row">BMD-CD without diffusion</th><td>30.70</td><td>13.2</td><td>22</td><td>91.5</td><td>95.7</td></tr>
+<tr><th scope="row">PeftCD</th><td>10.15</td><td>22.0</td><td>25</td><td>92.3</td><td>95.9</td></tr>
+<tr><th scope="row">M-CD</th><td>69.80</td><td>29.6</td><td>160</td><td>92.1</td><td>95.3</td></tr>
+<tr class="mine"><th scope="row">BMD-CD</th><td>33.55</td><td>32.1</td><td>47</td><td>93.7</td><td>96.0</td></tr>
+<tr><th scope="row">LRNet</th><td>48.71</td><td>92.2</td><td>60</td><td>91.1</td><td>92.5</td></tr>
+<tr><th scope="row">ChangeFormer</th><td>41.02</td><td>254.8</td><td>85</td><td>90.4</td><td>88.6</td></tr>
+<tr><th scope="row">SAM2-CD, 1024 px input</th><td>2.59</td><td>1,193.8</td><td>–</td><td>91.9</td><td>92.6</td></tr>
+<tr><th scope="row">DDPM-CD</th><td>46.41</td><td>2,175.5</td><td>–</td><td>90.9</td><td>92.7</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Times are measured on one RTX 4090 with batch size 1. A dash means there was no code we could run.</p>
+</section>
+
+<section class="part" id="limits">
+<h2>Limits</h2>
+<ul>
+<li>It is not the cheapest option. CDMamba needs a third of the computation, and PeftCD comes within 0.1 points on <span class="nb">WHU-CD</span> with a third of the parameters.</li>
+<li>The diffusion steps double the running time, from 22 to 47 ms.</li>
+<li>It transfers only in part. On ValaisCD, which it never trained on, F1 is 49.4.</li>
+</ul>
+</section>
+
+<section class="part cite" id="cite">
+<h2>Cite</h2>
+<pre id="bib">@inproceedings{chatterjee2027temporally,
+  title     = {Temporally Ordered Region-Token Mamba with Logit-Space Diffusion for Remote Sensing Change Detection},
+  author    = {Chatterjee, Maneet and Ghosh, Aparup and Sen, Anuvab and Sen, Udayon and Aditya, Arnav and Zhang, Yixin},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027},
+  note      = {To appear. arXiv:2609.27149}
+}</pre>
+<button class="copy" type="button" data-copy="#bib">Copy BibTeX</button>
+</section>
+
+<p class="next"><a href="index.html">Back to all work</a> <a href="aas-u-net.html">Next paper: <span class="nb">AAS-U-Net</span></a></p>
+</article>
+</main>
+</body>
+</html>
